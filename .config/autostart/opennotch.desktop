@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OpenNotch
+Comment=Dynamic-Island-style notch: music, system, clipboard, shelf, timer
+Exec=/home/ryanv/.local/bin/opennotch
+Icon=opennotch
+Terminal=false
+Categories=Utility;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
