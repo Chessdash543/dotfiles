@@ -13,6 +13,8 @@ vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.wrap = false
 vim.opt.linebreak = false
+vim.opt.mouse = "a"
+vim.opt.clipboard = "unnamedplus"
 local function transparent()
     for _, group in ipairs({
         "Normal",

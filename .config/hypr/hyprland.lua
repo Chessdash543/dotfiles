@@ -164,8 +164,8 @@ hl.config({
                 options = {
                     liquid = {
                         strength = 1.2,
-                        viscosity = 0.35,
-                        elasticity = 0.75,
+                        viscosity = 0.2,
+                        elasticity = 0.9,
                         momentum = 0.9,
                         variation = 0.7,
                         splash = false,
