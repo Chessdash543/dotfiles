@@ -339,10 +339,10 @@ hl.config({
         kb_rules     = "",
 
         follow_mouse = 1,
-        repeat_rate = 40,
-        repeat_delay = 250,
+        repeat_rate = 30,
+        repeat_delay = 150,
 
-        sensitivity  = 0, -- -1.0 - 1.0, 0 meaans no modification.
+        sensitivity  = 1, -- -1.0 - 1.0, 0 meaans no modification.
 
         touchpad     = {
             natural_scroll = false,
