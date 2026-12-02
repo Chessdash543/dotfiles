@@ -12,6 +12,7 @@ vim.opt.termguicolors = true
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.wrap = false
+vim.opt.linebreak = false
 local function transparent()
     for _, group in ipairs({
         "Normal",

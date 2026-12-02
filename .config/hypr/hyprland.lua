@@ -156,6 +156,30 @@ hl.config({
     },
 })
 
+hl.config({
+    plugin = {
+        hyprimate = {
+            window = {
+                style = "liquid",
+                options = {
+                    liquid = {
+                        strength = 1.2,
+                        viscosity = 0.35,
+                        elasticity = 0.75,
+                        momentum = 0.9,
+                        variation = 0.7,
+                        splash = false,
+                    },
+                },
+            },
+            workspace = {
+                enabled = false,
+                style = "cube",
+            },
+        },
+    },
+})
+
 hl.layer_rule({
     match = { namespace = "waybar" },
     blur = true,
@@ -234,7 +258,7 @@ hl.animation({
     leaf = "workspacesIn",
     enabled = true,
     speed = 5,
-    style = "slide",
+    style = "slidevert",
     bezier = "easeOutBack",
 })
 
@@ -242,6 +266,7 @@ hl.animation({
     leaf = "workspacesOut",
     enabled = true,
     speed = 5,
+    style = "slide",
     bezier = "easeOutQuint",
 })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
