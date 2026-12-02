@@ -11,6 +11,7 @@ vim.opt.expandtab = true
 vim.opt.termguicolors = true
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.wrap = false
 local function transparent()
     for _, group in ipairs({
         "Normal",

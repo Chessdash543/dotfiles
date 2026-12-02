@@ -22,7 +22,7 @@ hl.monitor({
     output   = "HDMI-A-1",
     mode     = "preferred",
     position = "auto",
-    scale    = 1.5,
+    scale    = 1,
 })
 hl.config({
     misc = {
@@ -314,8 +314,10 @@ hl.config({
         kb_rules     = "",
 
         follow_mouse = 1,
+        repeat_rate = 40,
+        repeat_delay = 250,
 
-        sensitivity  = 0, -- -1.0 - 1.0, 0 means no modification.
+        sensitivity  = 0, -- -1.0 - 1.0, 0 meaans no modification.
 
         touchpad     = {
             natural_scroll = false,

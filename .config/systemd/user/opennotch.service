@@ -1,0 +1,27 @@
+[Unit]
+Description=OpenNotch Notification Daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Wayfire:wlroots
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.Notifications
+ExecStart=/usr/bin/python3 -m opennotch
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target[Unit]
+Description=OpenNotch Notification Daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Wayfire:wlroots
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.Notifications
+ExecStart=/usr/bin/opennotch
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
