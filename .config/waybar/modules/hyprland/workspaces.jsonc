@@ -1,9 +1,10 @@
 {
     "hyprland/workspaces": {
-        "disable-scroll": true,
         "active-only": false,
         "all-outputs": true,
         "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1",
         "format": "{name}{icon}{windows}",
         "format-icons": {
             "urgent": "  ",

@@ -39,8 +39,8 @@ hl.config({
 ---------------------
 
 -- Set programs that you use
-local terminal2    = "kitty"
-local terminal   = "foot"
+local terminal2    = "foot"
+local terminal   = "kitty"
 local fileManager = "thunar"
 local menu2       = "hyprlauncher"
 local menu        = "fuzzel" -- "hyprlauncher"
@@ -59,7 +59,7 @@ local window      = "rofi -show window"
 hl.on("hyprland.start", function()
     hl.exec_cmd(
         
-    "swaybg -i .config/wallpapers/wall2.png & vicinae server & batsignal -w 50 -c 30 -d 10 & eww daemon & waybar & nm-applet & hypridle & /usr/lib/hyprpolkitagent/hyprpolkitagent")
+    "swaybg -i .config/wallpapers/wall2.png & hyprpm reload & vicinae server & batsignal -w 50 -c 30 -d 10 & eww daemon & waybar & nm-applet & hypridle & /usr/lib/hyprpolkitagent/hyprpolkitagent")
     hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets,ssh,pkcs11")
     hl.exec_cmd("~/.config/hypr/scripts/monitor_hotplug.sh")
 end)
@@ -174,7 +174,7 @@ hl.config({
             },
             workspace = {
                 enabled = false,
-                style = "cube",
+                    style = "cube",
             },
         },
     },
@@ -342,7 +342,7 @@ hl.config({
         repeat_rate = 30,
         repeat_delay = 150,
 
-        sensitivity  = 1, -- -1.0 - 1.0, 0 meaans no modification.
+        sensitivity  = 0, -- -1.0 - 1.0, 0 meaans no modification.
 
         touchpad     = {
             natural_scroll = false,
