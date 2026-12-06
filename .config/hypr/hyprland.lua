@@ -291,7 +291,7 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" 
 
 hl.window_rule({
     match = { class = "^foot$" },
-    opacity = 0.78,
+    opacity = 1,
 })
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
