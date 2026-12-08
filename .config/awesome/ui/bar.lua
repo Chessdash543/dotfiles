@@ -6,8 +6,18 @@ local xresources = require("beautiful.xresources")
 local dpi = xresources.apply_dpi
 local helpers = require("helpers")
 
+local calendar_widget = require("widgets.calender")
+local battary_arc = require("widgets.batteryarc")
+local music_widget = require("widgets.music")
+
+local calendar = calendar_widget()
+
+local bar_font = beautiful.bar_font or "JetBrainsMono Nerd Font"
+local bar_icon_font = beautiful.bar_icon_font or bar_font
+local bar_fg = beautiful.bar_fg or "#ffffff"
+
+-- Wallpaper
 local function set_wallpaper(s)
-    -- Wallpaper
     if beautiful.wallpaper then
         local wallpaper = beautiful.wallpaper
         -- If wallpaper is a function, call it with the screen
@@ -21,20 +31,85 @@ end
 -- Re-set wallpaper when a screen's geometry changes (e.g. different resolution)
 screen.connect_signal("property::geometry", set_wallpaper)
 
-local battary_arc = require("widgets.batteryarc")
-
-local time = wibox.widget({
-    widget = wibox.container.background,
-    {
-        widget = wibox.container.margin,
-        margins = 10,
-        {
-            widget = wibox.widget.textclock("%l:%M %p"),
-            font = beautiful.font_name .. " Bold 11",
-            align = "center",
+-- Gradient background (135deg magenta -> blue, like the Waybar theme)
+local function make_gradient(width, height)
+    return gears.color.create_linear_pattern({
+        type = "linear",
+        from = { 0, 0 },
+        to = { width, height },
+        stops = {
+            { 0, beautiful.bar_gradient_from or "#d400f080" },
+            { 1, beautiful.bar_gradient_to or "#01a2fe80" },
         },
-    },
-})
+    })
+end
+
+local function textbox(props)
+    props = props or {}
+    local w = wibox.widget.textbox()
+    w:set_font(props.font or (bar_font .. " 12"))
+    w:set_align("center")
+    w:set_valign("center")
+    if props.markup then
+        w:set_markup(props.markup)
+    elseif props.text then
+        w:set_text(props.text)
+    end
+    return w
+end
+
+-- Launcher (rofi)
+local function create_launcher()
+    local w = textbox({
+        markup = "<span foreground='" .. bar_fg .. "' alpha='95%'></span>",
+        font = bar_icon_font .. " 17",
+    })
+
+    w:buttons(gears.table.join(awful.button({}, 1, function()
+        awful.spawn("rofi -show drun")
+    end)))
+
+    helpers.add_hover_cursor(w, "hand2")
+
+    return helpers.pill(w, {
+        bg = "#00000000",
+        hover_bg = "#00000040",
+        left = dpi(8),
+        right = dpi(8),
+    })
+end
+
+-- Clock (click to open the calendar popup)
+local function create_clock()
+    local clock = wibox.widget.textclock("<span foreground='" .. bar_fg .. "'>%H:%M</span>", 60)
+    clock:set_font(bar_font .. " Bold 13")
+    clock:set_align("center")
+    clock:set_valign("center")
+
+    clock:buttons(gears.table.join(awful.button({}, 1, function()
+        calendar.toggle()
+    end)))
+
+    helpers.add_hover_cursor(clock, "hand2")
+
+    return wibox.container.margin(clock, dpi(10), dpi(10), 0, 0)
+end
+
+-- Power button (wlogout)
+local function create_power()
+    local w = textbox({
+        markup = "<span foreground='" .. bar_fg .. "'>" .. "" .. "</span>",
+        font = bar_icon_font .. " 14",
+    })
+
+    w:buttons(gears.table.join(awful.button({}, 1, function()
+        awful.spawn("wlogout")
+    end)))
+
+    helpers.add_hover_cursor(w, "hand2")
+
+    return w
+end
 
 awful.screen.connect_for_each_screen(function(s)
     -- Wallpaper
@@ -116,14 +191,17 @@ awful.screen.connect_for_each_screen(function(s)
         ),
     })
 
+    local bar_height = dpi(38)
+    local bar_width = s.geometry.width - dpi(30)
+
     s.mywibar = awful.wibar({
         type = "dock",
         ontop = true,
         stretch = false,
-        height = dpi(38),
-        bg = beautiful.bg_wibar,
-        width = s.geometry.width - dpi(30),
-        shape = helpers.rrect(8),
+        height = bar_height,
+        width = bar_width,
+        bg = make_gradient(bar_width, bar_height),
+        shape = helpers.rrect(beautiful.border_radius),
         screen = s,
     })
 
@@ -156,33 +234,66 @@ awful.screen.connect_for_each_screen(function(s)
 
     client.connect_signal("request::unmanage", add_wibar)
 
+    local systray = wibox.widget.systray()
+    systray:set_base_size(dpi(16))
+
+    local left = wibox.widget({
+        create_launcher(),
+        helpers.pill(s.mytaglist, {
+            bg = "#00000000",
+            left = dpi(6),
+            right = dpi(6),
+            top = dpi(4),
+            bottom = dpi(4),
+            hover = false,
+        }),
+        helpers.pill(music_widget.new(), {
+            left = dpi(10),
+            right = dpi(10),
+        }),
+        spacing = dpi(6),
+        layout = wibox.layout.fixed.horizontal,
+    })
+
+    local right = wibox.widget({
+        helpers.pill(systray, {
+            left = dpi(8),
+            right = dpi(8),
+            hover = false,
+        }),
+        helpers.pill(battary_arc({
+            show_current_level = true,
+            show_notification_mode = "on_click",
+            main_color = bar_fg,
+            bg_color = "#ffffff1a",
+        }), {
+            left = dpi(6),
+            right = dpi(8),
+        }),
+        helpers.pill(create_power(), {
+            left = dpi(10),
+            right = dpi(10),
+            hover_bg = "#ff555566",
+        }),
+        spacing = dpi(6),
+        layout = wibox.layout.fixed.horizontal,
+    })
+
     -- Add widgets to the wibox
     s.mywibar:setup({
         {
             {
                 layout = wibox.layout.align.horizontal,
                 expand = "none",
-                -- tags
-                {
-                    s.mytaglist,
-                    margins = dpi(2),
-                    widget = wibox.container.margin,
-                },
-
+                -- launcher / workspaces / hostname / music
+                left,
                 -- clock
-                time,
-                -- systray
-                {
-                    wibox.widget.systray(),
-                    battary_arc({
-                        show_current_level = true,
-                        show_notification_mode = "on_click",
-                    }),
-                    layout = wibox.layout.fixed.horizontal,
-                },
+                create_clock(),
+                -- systray / volume / system info / battery / power
+                right,
             },
-            left = dpi(15),
-            right = dpi(15),
+            left = dpi(6),
+            right = dpi(6),
             widget = wibox.container.margin,
         },
         shape = helpers.rrect(beautiful.border_radius),

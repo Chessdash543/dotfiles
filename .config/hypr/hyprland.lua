@@ -161,6 +161,8 @@ hl.config({
         hyprimate = {
             window = {
                 style = "liquid",
+                -- Fecha normalmente, sem a animação de "bolha" do hyprimate
+                close = { enabled = false },
                 options = {
                     liquid = {
                         strength = 1.2,

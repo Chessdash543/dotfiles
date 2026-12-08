@@ -1,11 +1,10 @@
 /**
  * tokyo-gradient.rasi
  *
- * Base: Tokyo Night (tokyo.rasi)
- * Gradiente: borda ativa do Hyprland
- *   - hyprland.lua : rgba(255,0,255,1) -> rgba(0,175,255,1)   (0deg)
- *   - theme.conf   : rgba(212,0,240,1) -> rgba(1,162,254,1)   (45deg)
- * Aqui foi usado o gradiente do hyprland.lua (config mais recente).
+ * Tokyo Night com fundo em gradiente, igual ao waybar:
+ *   linear-gradient(135deg, rgba(212,0,240,0.5), rgba(1,162,254,0.5))
+ * Os "módulos" (inputbar, mensagens, seleção) usam preto translúcido
+ * rgba(0,0,0,0.2) / 0.35, como os módulos da barra.
  */
 
 * {
@@ -27,15 +26,14 @@
     accent      : @red;
     urgent      : @yellow;
 
-    /* Gradiente do Hyprland (referência; o rofi exige cores literais
-       dentro de linear-gradient, então elas são repetidas abaixo) */
-    grad-a      : #ff00ff;
-    grad-b      : #00afff;
+    /* Vidro dos módulos do waybar */
+    glass       : rgba(0, 0, 0, 0.3);
+    glass-hover : rgba(0, 0, 0, 0.35);
 
     font: "Iosevka Nerd Font 12";
 
     background-color: transparent;
-    text-color:       @fg0;
+    text-color:       #ffffff;
 
     margin:     0px;
     padding:    0px;
@@ -47,37 +45,27 @@ window {
     width:          480;
     y-offset:       -20;
 
-    /* Moldura em gradiente: o padding de 2px deixa o fundo do window
-       aparecer como uma borda, e o mainbox cobre o miolo. */
-    padding:        2px;
-    border-radius:  24px;
-    background-color: @bg0;
-    background-image: linear-gradient(to right, #ff00ff, #00afff);
+    border:             0;
+    border-radius:      24px;
+
+    /* Fundo: o mesmo gradiente da waybar.
+       O rofi não aceita variáveis dentro de linear-gradient, por isso
+       as cores vão literais (135deg = to bottom right). */
+    background-color:   rgba(0,0,0,0.7);
+    background-image:   linear-gradient(135deg, #d400f080, #01a2fe80);
 }
 
 mainbox {
-    background-color: @bg0;
-    border-radius:  22px;
-    padding:        12px;
-    children:       [ inputbar-wrap, message, listview ];
-}
-
-/* O rofi não aceita gradiente em border-color, então esta caixa faz o papel
-   de "borda": fundo em gradiente com 2px de padding ao redor do inputbar. */
-inputbar-wrap {
-    expand:             false;
-    padding:            2px;
-    border-radius:      18px;
-    background-image:   linear-gradient(to right, #ff00ff, #00afff);
-    background-color:   @bg1;
-    children:           [ inputbar ];
+    background-color:   transparent;
+    border-radius:      22px;
+    padding:            12px;
+    children:           [ inputbar, message, listview ];
 }
 
 inputbar {
-    background-color:   @bg1;
-    background-image:   linear-gradient(to right, #ff00ff26, #00afff26);
+    background-color:   @glass;
     border:             0;
-    border-radius:      16px;
+    border-radius:      14px;
 
     padding:    8px 16px;
     spacing:    8px;
@@ -90,21 +78,19 @@ prompt {
 
 entry {
     placeholder:        "Search";
-    placeholder-color:  #a6a6a6;
+    placeholder-color:  rgba(255, 255, 255, 0.55);
 }
 
 message {
     margin:             12px 0 0;
-    border-radius:      16px;
-    border-color:       @bg2;
-    background-color:   @bg2;
-    background-image:   linear-gradient(to right, #ff00ff1a, #00afff1a);
+    border:             0;
+    border-radius:      14px;
+    background-color:   @glass;
 }
 
 textbox {
     padding:            8px 24px;
-    background-color:   @bg2;
-    background-image:   linear-gradient(to right, #ff00ff1a, #00afff1a);
+    background-color:   transparent;
 }
 
 listview {
@@ -119,7 +105,7 @@ listview {
 element {
     padding:        8px 16px;
     spacing:        8px;
-    border-radius:  16px;
+    border-radius:  14px;
 }
 
 element normal urgent {
@@ -127,12 +113,12 @@ element normal urgent {
 }
 
 element normal active {
-    text-color: @accent;
+    text-color: #ffffff;
 }
 
 element selected normal, element selected active {
-    background-color:   @bg2;
-    background-image:   linear-gradient(to right, #ff00ff59, #00afff59);
+    background-color:   rgba(255, 255, 255, 0.2);
+    text-color:         #ffffff;
 }
 
 element-icon {

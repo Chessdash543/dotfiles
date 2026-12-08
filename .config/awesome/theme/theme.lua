@@ -8,7 +8,7 @@ local themes_path = gfs.get_themes_dir()
 local theme = {}
 
 theme.confdir = os.getenv("HOME") .. "/.config/awesome/theme"
-theme.wallpaper = theme.confdir .. "/wall/night.jpg"
+theme.wallpaper = os.getenv("HOME") .. "/.config/wallpapers/wall2.png"
 theme.font_name = "Iosevka Nerd Font"
 theme.taglist_font = "FiraCode Nerd Font, 14"
 theme.background = "#1a1b26"
@@ -45,8 +45,17 @@ theme.bg_focus = "#1C252C"
 theme.bg_cal = "#78B892"
 theme.bg_urgent = "#DF5B61"
 theme.bg_minimize = "#484e5b"
-theme.bg_wibar = "#00000073"
-theme.bg_systray = theme.bg_normal
+-- bar gradient (magenta -> blue, same palette as the Waybar theme)
+theme.bar_gradient_from = "#d400f080"
+theme.bar_gradient_to = "#01a2fe80"
+theme.bg_wibar = "linear:0,0:1920,38:0," .. theme.bar_gradient_from .. ":1," .. theme.bar_gradient_to
+theme.bar_fg = "#ffffff"
+theme.bar_font = "JetBrainsMono Nerd Font"
+theme.bar_icon_font = "JetBrainsMono Nerd Font"
+theme.bar_module_bg = "#00000033"
+theme.bar_module_bg_hover = "#00000066"
+theme.bg_systray = "#00000000"
+theme.systray_icon_spacing = dpi(6)
 
 theme.fg_normal = "#D9D7D6"
 theme.fg_focus = "#D9D7D6"
@@ -55,6 +64,7 @@ theme.fg_minimize = "#D9D7D6"
 
 theme.useless_gap = dpi(7)
 theme.border_width = dpi(2)
+theme.border_radius = dpi(8)
 theme.border_color_normal = "#505050"
 theme.border_color_active = "#00CED1"
 theme.border_color_marked = "#91231c"
@@ -62,12 +72,14 @@ theme.border_color_marked = "#91231c"
 theme.titlebar_bg_focus = theme.bg_subtle
 theme.titlebar_bg_normal = theme.bg_normal
 
-theme.taglist_fg_focus = "#8cedff"
-theme.taglist_fg_occupied = "#e4ad7b"
+theme.taglist_font = "JetBrainsMono Nerd Font, 13"
+theme.taglist_spacing = dpi(2)
+theme.taglist_fg_focus = "#ffffff"
+theme.taglist_fg_occupied = "#ffffffb3"
+theme.taglist_fg_empty = "#ffffff4d"
 theme.taglist_bg_focus = "#00000000"
 theme.taglist_bg_occupied = "#00000000"
 theme.taglist_bg_empty = "#00000000"
-theme.taglist_fg_empty = "#666666"
 
 theme.taglist_squares_sel = nil
 theme.taglist_squares_unsel = nil
