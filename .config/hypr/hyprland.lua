@@ -39,11 +39,11 @@ hl.config({
 ---------------------
 
 -- Set programs that you use
-local terminal2    = "foot"
-local terminal   = "kitty"
+local terminal    = "foot"
+local terminal2   = "kitty"
 local fileManager = "thunar"
 local menu2       = "hyprlauncher"
-local menu        = "fuzzel" -- "hyprlauncher"
+local menu        = "rofi -show drun" -- "hyprlauncher"
 local window      = "rofi -show window"
 
 
@@ -59,7 +59,7 @@ local window      = "rofi -show window"
 hl.on("hyprland.start", function()
     hl.exec_cmd(
         
-    "swaybg -i .config/wallpapers/wall2.png & hyprpm reload & vicinae server & batsignal -w 50 -c 30 -d 10 & eww daemon & waybar & nm-applet & hypridle & /usr/lib/hyprpolkitagent/hyprpolkitagent")
+    "swaybg -i .config/wallpapers/wall2.png & hyprpm reload & batsignal -w 50 -c 30 -d 10 & eww daemon & waybar & nm-applet & hypridle & /usr/lib/hyprpolkitagent/hyprpolkitagent")
     hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets,ssh,pkcs11")
     hl.exec_cmd("~/.config/hypr/scripts/monitor_hotplug.sh")
 end)
@@ -381,7 +381,7 @@ hl.bind(mainMod .. " + M",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
--- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(menu2))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only

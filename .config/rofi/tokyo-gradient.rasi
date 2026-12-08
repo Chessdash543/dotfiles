@@ -1,0 +1,145 @@
+/**
+ * tokyo-gradient.rasi
+ *
+ * Base: Tokyo Night (tokyo.rasi)
+ * Gradiente: borda ativa do Hyprland
+ *   - hyprland.lua : rgba(255,0,255,1) -> rgba(0,175,255,1)   (0deg)
+ *   - theme.conf   : rgba(212,0,240,1) -> rgba(1,162,254,1)   (45deg)
+ * Aqui foi usado o gradiente do hyprland.lua (config mais recente).
+ */
+
+* {
+    /* Tokyo Night */
+    bg0         : #1a1b26;
+    bg1         : #1f2335;
+    bg2         : #24283b;
+    bg3         : #414868;
+    fg0         : #c0caf5;
+    fg1         : #a9b1d6;
+    fg2         : #737aa2;
+    red         : #f7768e;
+    green       : #9ece6a;
+    yellow      : #e0af68;
+    blue        : #7aa2f7;
+    magenta     : #9a7ecc;
+    cyan        : #4abaaf;
+
+    accent      : @red;
+    urgent      : @yellow;
+
+    /* Gradiente do Hyprland (referência; o rofi exige cores literais
+       dentro de linear-gradient, então elas são repetidas abaixo) */
+    grad-a      : #ff00ff;
+    grad-b      : #00afff;
+
+    font: "Iosevka Nerd Font 12";
+
+    background-color: transparent;
+    text-color:       @fg0;
+
+    margin:     0px;
+    padding:    0px;
+    spacing:    0px;
+}
+
+window {
+    location:       center;
+    width:          480;
+    y-offset:       -20;
+
+    /* Moldura em gradiente: o padding de 2px deixa o fundo do window
+       aparecer como uma borda, e o mainbox cobre o miolo. */
+    padding:        2px;
+    border-radius:  24px;
+    background-color: @bg0;
+    background-image: linear-gradient(to right, #ff00ff, #00afff);
+}
+
+mainbox {
+    background-color: @bg0;
+    border-radius:  22px;
+    padding:        12px;
+    children:       [ inputbar-wrap, message, listview ];
+}
+
+/* O rofi não aceita gradiente em border-color, então esta caixa faz o papel
+   de "borda": fundo em gradiente com 2px de padding ao redor do inputbar. */
+inputbar-wrap {
+    expand:             false;
+    padding:            2px;
+    border-radius:      18px;
+    background-image:   linear-gradient(to right, #ff00ff, #00afff);
+    background-color:   @bg1;
+    children:           [ inputbar ];
+}
+
+inputbar {
+    background-color:   @bg1;
+    background-image:   linear-gradient(to right, #ff00ff26, #00afff26);
+    border:             0;
+    border-radius:      16px;
+
+    padding:    8px 16px;
+    spacing:    8px;
+    children:   [ prompt, entry ];
+}
+
+prompt {
+    text-color: #ffffff;
+}
+
+entry {
+    placeholder:        "Search";
+    placeholder-color:  #ffffff;
+}
+
+message {
+    margin:             12px 0 0;
+    border-radius:      16px;
+    border-color:       @bg2;
+    background-color:   @bg2;
+    background-image:   linear-gradient(to right, #ff00ff1a, #00afff1a);
+}
+
+textbox {
+    padding:            8px 24px;
+    background-color:   @bg2;
+    background-image:   linear-gradient(to right, #ff00ff1a, #00afff1a);
+}
+
+listview {
+    background-color:   transparent;
+    margin:     12px 0 0;
+    columns:    1;
+    lines:      5;
+
+    fixed-height: false;
+}
+
+element {
+    padding:        8px 16px;
+    spacing:        8px;
+    border-radius:  16px;
+}
+
+element normal urgent {
+    text-color: @urgent;
+}
+
+element normal active {
+    text-color: @accent;
+}
+
+element selected normal, element selected active {
+    background-color:   @bg2;
+    background-image:   linear-gradient(to right, #ff00ff59, #00afff59);
+}
+
+element-icon {
+    size:           1em;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+}
