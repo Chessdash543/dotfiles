@@ -191,6 +191,13 @@ hl.layer_rule({
     animation = "slide bottom",
 })
 
+-- Rofi (launcher): entra/sai com um "pop" (escala). O tempo/curva vem de
+-- layersIn/layersOut; aqui só trocamos o estilo para a layer do rofi.
+hl.layer_rule({
+    match = { namespace = "rofi" },
+    animation = "popin 30%",
+})
+
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
