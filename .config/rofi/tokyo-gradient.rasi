@@ -90,7 +90,7 @@ prompt {
 
 entry {
     placeholder:        "Search";
-    placeholder-color:  #ffffff;
+    placeholder-color:  #a6a6a6;
 }
 
 message {
