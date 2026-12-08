@@ -9,9 +9,9 @@ if [ -d "$DOTFILES/.config" ]; then
     name=$(basename "$item")
     target="$HOME/.config/$name"
     if [ -e "$target" ] || [ -L "$target" ]; then
-      rm -rf "$target"
+      sudo rm -rf "$target"
     fi
-    cp -a "$item" "$target"
+    sudo cp -a "$item" "$target"
     echo "copy ~/.config/$name OK"
   done
 fi
@@ -22,9 +22,9 @@ if [ -d "$DOTFILES/home" ]; then
     name=$(basename "$item")
     target="$HOME/$name"
     if [ -e "$target" ] || [ -L "$target" ]; then
-      rm -rf "$target"
+      sudo rm -rf "$target"
     fi
-    cp -a "$item" "$target"
+    sudo cp -a "$item" "$target"
     echo "copy ~/$name OK"
   done
 fi
