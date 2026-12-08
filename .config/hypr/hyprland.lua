@@ -45,6 +45,7 @@ local fileManager = "thunar"
 local menu2       = "hyprlauncher"
 local menu        = "rofi -show drun" -- "hyprlauncher"
 local window      = "rofi -show window"
+local cmdpaper = os.getenv("HOME") .. "/.config/hypr/scripts/wallpaper.sh"
 
 
 -------------------
@@ -392,6 +393,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(menu2))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(cmdpaper))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())

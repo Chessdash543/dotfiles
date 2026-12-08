@@ -286,27 +286,25 @@
 # Gradient mode, only hex defined colors are supported,
 # background must also be defined in hex or remain commented out. 1 = on, 0 = off.
 # You can define as many as 8 different colors. They range from bottom to top of the screen
-; gradient = 0
-; gradient_color_1 = '#59cc33'
-; gradient_color_2 = '#80cc33'
-; gradient_color_3 = '#a6cc33'
-; gradient_color_4 = '#cccc33'
-; gradient_color_5 = '#cca633'
-; gradient_color_6 = '#cc8033'
-; gradient_color_7 = '#cc5933'
-; gradient_color_8 = '#cc3333'
+gradient = 0
+gradient_count = 8
 
+gradient_color_1 = '#D400F0'
+gradient_color_2 = '#B21BF2'
+gradient_color_3 = '#9038F4'
+gradient_color_4 = '#6E55F6'
+gradient_color_5 = '#4C72F8'
+gradient_color_6 = '#2A8FFA'
+gradient_color_7 = '#01A2FE'
+gradient_color_8 = '#01A2FE'
 # Horizontal is only supported on noncurses output.
 # Only one color will be calculated per bar.
-; horizontal_gradient = 0
-; horizontal_gradient_color_1 = '#c45161'
-; horizontal_gradient_color_2 = '#e094a0'
-; horizontal_gradient_color_3 = '#f2b6c0'
-; horizontal_gradient_color_4 = '#f2dde1'
-; horizontal_gradient_color_5 = '#cbc7d8'
-; horizontal_gradient_color_6 = '#8db7d2'
-; horizontal_gradient_color_7 = '#5e62a9'
-; horizontal_gradient_color_8 = '#434279'
+horizontal_gradient = 1
+horizontal_gradient_color_1 = '#d400f0'
+horizontal_gradient_color_2 = '#b000f5'
+horizontal_gradient_color_3 = '#8000fa'
+horizontal_gradient_color_4 = '#5050fc'
+horizontal_gradient_color_5 = '#01a2fe'
 
 # If both vertical and horizontal gradients are enabled, the vertical one will be blended in this direction.
 # Can be 'up', 'down', 'left' or 'right'. 'up' means the vertical gradient will be blended in from

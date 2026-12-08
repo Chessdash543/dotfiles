@@ -1,0 +1,67 @@
+
+* {
+    bg0: #1a1b26;
+    fg0: #c0caf5;
+    glass: rgba(0, 0, 0, 0.3);
+
+    font: "Iosevka Nerd Font 12";
+    background-color: transparent;
+    text-color: #ffffff;
+
+    margin: 0px;
+    padding: 0px;
+    spacing: 0px;
+}
+
+window {
+    location: center;
+    width: 1250px;
+    border: 0px;
+    border-radius: 12px;
+
+    background-color: rgba(0,0,0,0.7);
+    background-image: linear-gradient(
+        135deg,
+        #d400f080,
+        #01a2fe80
+    );
+}
+
+mainbox {
+    padding: 14px;
+    children: [ listview ];
+}
+
+listview {
+    columns: 5;
+    lines: 1;
+    spacing: 12px;
+    fixed-height: true;
+    background-color: transparent;
+}
+
+element {
+    orientation: vertical;
+    padding: 5px;
+    border-radius: 0px;
+    background-color: rgba(0,0,0,0.3);
+}
+
+element selected normal {
+    background-color: rgba(255,255,255,0.25);
+    border: 2px;
+    border-color: #01a2fe;
+    border-radius: 0px;
+}
+
+element-icon {
+    size: 220px;
+    aspect-ratio: 1;
+    expand: false;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+
+element-text {
+    enabled: false;
+}
