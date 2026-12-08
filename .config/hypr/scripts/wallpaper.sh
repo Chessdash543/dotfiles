@@ -29,6 +29,6 @@ SELECTED=$(
 
 awww img "$SELECTED" \
     --transition-type wipe \
-    --transition-duration 3 \
+    --transition-duration 2 \
     --transition-fps 60
 
