@@ -58,19 +58,31 @@ local cmdpaper = os.getenv("HOME") .. "/.config/hypr/scripts/wallpaper.sh"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-    hl.exec_cmd(
-        
-    "swaybg -i .config/wallpapers/wall2.png & hyprpm reload & batsignal -w 50 -c 30 -d 10 & eww daemon & waybar & nm-applet & hypridle & /usr/lib/hyprpolkitagent/hyprpolkitagent")
+    -- Wallpaper
+    hl.exec_cmd("awww-daemon &")
+    hl.exec_cmd("sleep 1 && awww img ~/.config/hypr/wallpapers/ryarch/1.png")
+
+    -- Waybar
+    hl.exec_cmd("waybar")
+
+    -- Plugins
+    hl.exec_cmd("hyprpm reload")
+
+    -- Battery
+    hl.exec_cmd("batsignal -w 50 -c")
+
+    -- Keyring
     hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets,ssh,pkcs11")
+
+    -- Monitor
     hl.exec_cmd("~/.config/hypr/scripts/monitor_hotplug.sh")
-end)
-hl.on("hyprland.start", function()
+
+    -- Cursor
     hl.exec_cmd("hyprctl setcursor aosp-cursors 24")
-end)
-hl.on("hyprland.start", function()
+
+    -- AGS
     hl.exec_cmd("ags &")
 end)
-
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------

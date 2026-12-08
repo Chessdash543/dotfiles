@@ -14,8 +14,10 @@
 }
 
 window {
-    location: center;
-    width: 1250px;
+    location: south;
+    anchor: south;
+    y-offset: -10px;
+    width: 1230px;
     border: 0px;
     border-radius: 12px;
 
@@ -33,7 +35,7 @@ mainbox {
 }
 
 listview {
-    columns: 5;
+    columns: 8;
     lines: 1;
     spacing: 12px;
     fixed-height: true;
@@ -55,7 +57,7 @@ element selected normal {
 }
 
 element-icon {
-    size: 220px;
+    size: 130px;
     aspect-ratio: 1;
     expand: false;
     horizontal-align: 0.5;

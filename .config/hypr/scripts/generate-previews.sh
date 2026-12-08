@@ -19,9 +19,9 @@ for file in "$SOURCE"/*; do
     echo "Processing: $name"
 
     magick "$file" \
-        -thumbnail 320x320^ \
+        -thumbnail 130x130^ \
         -gravity center \
-        -extent 320x320 \
+        -extent 130x130 \
         \( +clone \
             -alpha extract \
             -draw 'fill black polygon 0,0 0,20 20,0 fill white circle 20,20 20,0' \

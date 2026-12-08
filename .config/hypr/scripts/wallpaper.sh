@@ -28,7 +28,7 @@ SELECTED=$(
 [[ -z "$SELECTED" ]] && exit 0
 
 awww img "$SELECTED" \
-    --transition-type grow \
-    --transition-duration 1 \
+    --transition-type wipe \
+    --transition-duration 3 \
     --transition-fps 60
 
