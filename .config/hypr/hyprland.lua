@@ -74,6 +74,9 @@ hl.on("hyprland.start", function()
     -- Keyring
     hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets,ssh,pkcs11")
 
+    -- Polkit agent (Quill com tema ryarch)
+    hl.exec_cmd("~/.local/bin/quill-polkit-agent")
+
     -- Monitor
     hl.exec_cmd("~/.config/hypr/scripts/monitor_hotplug.sh")
 
@@ -522,6 +525,16 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+})
+
+-- Quill polkit agent: flutuante, centralizado e sem a borda do Hyprland
+hl.window_rule({
+    name  = "quill-polkit-agent",
+    match = { class = "^(quill-polkit-agent|hyprpolkitagent)$" },
+
+    float       = true,
+    center      = true,
+    border_size = 0,
 })
 
 if hl.plugin.hyprglass then
