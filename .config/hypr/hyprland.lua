@@ -155,12 +155,12 @@ hl.config({
             color        = 0xaa000000,
         },
 
-        blur             = {
-            enabled       = false,
-            size          = 3,
-            passes        = 3,
-            vibrancy      = 0.2,
-            ignore_opacity = true,
+        blur = {
+            enabled        = true,
+            size           = 8,
+            passes         = 3,
+            vibrancy       = 0.2,
+            ignore_opacity = false,
         },
     },
 
@@ -194,12 +194,13 @@ hl.config({
         },
     },
 })
-
-hl.layer_rule({
-    match = { namespace = "waybar" },
-    blur = true,
+hl.window_rule({
+    name = "disable-blur-except-kitty",
+    match = {
+        class = "^(?!kitty$).*",
+    },
+    no_blur = true,
 })
-
 -- O painel do swaync abre pelo botão no waybar: anima a layer inteira.
 hl.layer_rule({
     match = { namespace = "swaync-control-center" },
@@ -416,7 +417,12 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("~/.config/eww/scripts/musicctl.sh"))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("~/.config/eww/scripts/playpause.sh"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("~/.config/eww/scripts/usrctl.sh"))
 hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("~/.config/eww/scripts/menuctl.sh"))
+-- Screen recorder
+hl.bind(mainMod .. " + CTRL + R",
+    hl.dsp.exec_cmd("wf-recorder -f ~/Videos/recording_$(date +%Y-%m-%d_%H-%M-%S).mp4 -r 60 -c libx264 -p preset=ultrafast & notify-send 'Recorder' 'Recording started'"))
 
+hl.bind(mainMod .. " + CTRL + T",
+    hl.dsp.exec_cmd("pkill -INT -x wf-recorder && notify-send 'Recorder' 'Recording finished :3'"))
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))

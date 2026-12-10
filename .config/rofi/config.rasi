@@ -10,4 +10,4 @@ configuration {
     display-window: "Windows:";
 }
 
-@theme "tokyo-gradient"
+@theme "ryarch"

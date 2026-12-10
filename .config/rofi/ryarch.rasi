@@ -1,0 +1,131 @@
+/**
+ * tokyo-gradient.rasi
+ *
+ * Tokyo Night com fundo em gradiente, igual ao waybar:
+ *   linear-gradient(135deg, rgba(212,0,240,0.5), rgba(1,162,254,0.5))
+ * Os "módulos" (inputbar, mensagens, seleção) usam preto translúcido
+ * rgba(0,0,0,0.2) / 0.35, como os módulos da barra.
+ */
+
+* {
+    /* Tokyo Night */
+    bg0         : #1a1b26;
+    bg1         : #1f2335;
+    bg2         : #24283b;
+    bg3         : #414868;
+    fg0         : #c0caf5;
+    fg1         : #a9b1d6;
+    fg2         : #737aa2;
+    red         : #f7768e;
+    green       : #9ece6a;
+    yellow      : #e0af68;
+    blue        : #7aa2f7;
+    magenta     : #9a7ecc;
+    cyan        : #4abaaf;
+
+    accent      : @red;
+    urgent      : @yellow;
+
+    /* Vidro dos módulos do waybar */
+    glass       : rgba(0, 0, 0, 0.3);
+    glass-hover : rgba(0, 0, 0, 0.35);
+
+    font: "Iosevka Nerd Font 12";
+
+    background-color: transparent;
+    text-color:       #ffffff;
+
+    margin:     0px;
+    padding:    0px;
+    spacing:    0px;
+}
+
+window {
+    location:       center;
+    width:          480;
+    y-offset:       -20;
+
+    border:             0;
+    border-radius:      12px;
+
+    /* Fundo: o mesmo gradiente da waybar.
+       O rofi não aceita variáveis dentro de linear-gradient, por isso
+       as cores vão literais (135deg = to bottom right). */
+    background-color:   rgba(0,0,0,0.7);
+    background-image:   linear-gradient(0deg, #d400f080, #01a2fe80);
+}
+
+mainbox {
+    background-color:   transparent;
+    border-radius:      22px;
+    padding:            12px;
+    children:           [ inputbar, message, listview ];
+}
+
+inputbar {
+    background-color:   @glass;
+    border:             0;
+    border-radius:      12px;
+
+    padding:    8px 16px;
+    spacing:    8px;
+    children:   [ prompt, entry ];
+}
+
+prompt {
+    text-color: #ffffff;
+}
+
+entry {
+    placeholder:        "Search";
+    placeholder-color:  rgba(255, 255, 255, 0.55);
+}
+
+message {
+    margin:             12px 0 0;
+    border:             0;
+    border-radius:      12px;
+    background-color:   @glass;
+}
+
+textbox {
+    padding:            8px 24px;
+    background-color:   transparent;
+}
+
+listview {
+    background-color:   transparent;
+    margin:     12px 0 0;
+    columns:    1;
+    lines:      5;
+
+    fixed-height: false;
+}
+
+element {
+    padding:        8px 16px;
+    spacing:        8px;
+    border-radius:  12px;
+}
+
+element normal urgent {
+    text-color: @urgent;
+}
+
+element normal active {
+    text-color: #ffffff;
+}
+
+element selected normal, element selected active {
+    background-color:   rgba(255, 255, 255, 0.2);
+    text-color:         #ffffff;
+}
+
+element-icon {
+    size:           1em;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+}
