@@ -20,8 +20,9 @@ case "$answer" in
         ;;
 esac
 
+echo "[2/1] Installing pkgs"
 ./install-pkgs.sh
-./install-services.sh
+echo "[2/2] Installing dotfiles"
 ./install-dotfiles.sh
 
 echo "Setup completed"
