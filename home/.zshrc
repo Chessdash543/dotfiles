@@ -127,3 +127,5 @@ export PATH=$PATH:/home/nfoert/.spicetify:/home/nfoert/.cargo/bin
 export PATH=/home/ryanv/.opencode/bin:$PATH
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(zsh-patina activate)"
+export WASI_SDK_PATH="/opt/wasi-sdk"
+export WASMTIME_ROOT="/opt/wasmtime-51.0.1/wasmtime-v51.0.1-x86_64-linux-c-api"

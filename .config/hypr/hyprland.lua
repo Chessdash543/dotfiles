@@ -147,9 +147,9 @@ hl.config({
         rounding         = 5,
         rounding_power   = 10,
 
-        -- Change transparency of focused and unfocused windows
-        active_opacity   = 1,
-        inactive_opacity = 0.95,
+        -- Transparência para o vidro/refração aparecer
+        active_opacity   = 0.9,
+        inactive_opacity = 0.82,
 
         shadow           = {
             enabled      = false,
@@ -159,7 +159,7 @@ hl.config({
         },
 
         blur = {
-            enabled        = true,
+            enabled        = false,
             size           = 8,
             passes         = 3,
             vibrancy       = 0.2,
@@ -197,6 +197,83 @@ hl.config({
         },
     },
 })
+if hl.plugin.hyprglass then
+    local hg = hl.plugin.hyprglass
+
+    -- Deep Liquid Glass (estilo próximo do exemplo dark do hyprglass)
+    hg.preset("deep", {
+        inherits = "glass",
+
+        -- Refração/zoom (visível)
+        refraction_strength = 1.0,
+        chromatic_aberration = 0.8,
+        lens_distortion = 3,
+        refraction_flow = 0.3,
+        refraction_spread = 1.0,
+
+        -- Lente/refração espalhada (inclui centro)
+        edge_height = 0,
+        edge_thickness_px = 28,
+        fresnel_reflection = 0.0,
+
+        -- Reflexos
+        fresnel_strength = 1,
+        specular_strength = 0.6,
+        specular_angle = 315,
+
+        -- Borda iluminada sutil (1px para dentro)
+        bevel_strength = 0.35,
+        bevel_size = 5,
+        bevel_angle = 315,
+        bevel_shadow = 0.5,
+
+        -- Transparência
+        glass_opacity = 1,
+        tint_color = 0x8899aa22,
+
+        -- Sem blur
+        blur_strength = 0.5,
+        blur_iterations = 1,
+
+        -- Cor
+        brightness = 0.82,
+        contrast = 0.9,
+        saturation = 0.85,
+        vibrancy = 0.2,
+        noise_strength = 0.02,
+    })
+
+    hg.preset("clear", {
+        glass_opacity = 0.8,
+        blur_strength = 1.5,
+        dark = { brightness = 0.7 },
+        light = { brightness = 1.2 },
+    })
+
+    hg.preset("contrasted", {
+        inherits = "high_contrast",
+        contrast = 1.2,
+        adaptive_dim = 1.5,
+        dark = { tint_color = 0x02142aa9 },
+    })
+
+    hg.config({
+        enabled = true,
+        default_theme = "dark",
+        default_preset = "deep",
+        tint_color = 0x8899aa22,
+        brightness = 0.0,
+        dark = { brightness = 0.82 },
+        light = { adaptive_boost = 0.5 },
+        layers = { enabled = true },
+    })
+
+    -- Layer surfaces
+    hg.layer("waybar", { preset = "subtle", mask_threshold = 0.05 })
+    hg.layer("swaync")
+    hg.layer("quickshell:bezel", { preset = "ui", mask_threshold = 0.3 })
+    hg.layer("debug-panel", { exclude = true })
+end
 hl.window_rule({
     name = "disable-blur-except-kitty",
     match = {
@@ -537,39 +614,4 @@ hl.window_rule({
     border_size = 0,
 })
 
-if hl.plugin.hyprglass then
-    local hg = hl.plugin.hyprglass
-
-    hg.config({
-        default_theme = "dark",
-        default_preset = "clear",
-        tint_color = 0x8899aa22,
-
-        brightness = 0.0,
-        dark = { brightness = 0.82 },
-        light = { adaptive_boost = 0.5 },
-
-        layers = { enabled = true },
-    })
-
-    -- Layer surfaces: each call whitelists the namespace and configures it
-    hg.layer("waybar", { preset = "subtle", mask_threshold = 0.05 })
-    hg.layer("swaync")
-    hg.layer("quickshell:bezel", { preset = "ui", mask_threshold = 0.3 })
-    hg.layer("debug-panel", { exclude = true })
-
-    -- Presets
-    hg.preset("clear", {
-        glass_opacity = 0.8,
-        blur_strength = 1.5,
-        dark = { brightness = 0.7 },
-        light = { brightness = 1.2 },
-    })
-
-    hg.preset("contrasted", {
-        inherits = "high_contrast",
-        contrast = 1.2,
-        adaptive_dim = 1.5,
-        dark = { tint_color = 0x02142aa9 },
-    })
-end
+-- (hyprglass configurado acima; bloco duplicado removido)
